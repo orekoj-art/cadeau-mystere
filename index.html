@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Un cadeau à découvrir à deux, énigme après énigme.">
   <meta name="theme-color" content="#172727">
-  <title>Le cadeau mystère · V7</title>
+  <title>Le cadeau mystère · V8</title>
   <style>
 :root {
   color-scheme: dark;
@@ -130,7 +130,7 @@ footer { margin-top: 1rem; }
 <body>
   <main class="shell">
     <header class="masthead">
-      <span class="brand">Le cadeau mystère · V7</span>
+      <span class="brand">Le cadeau mystère · V8</span>
       <span class="counter" id="counter"></span>
     </header>
     <div class="track" role="progressbar" aria-label="Progression du jeu" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span></span></div>
@@ -172,8 +172,8 @@ const cards = {
   "1": {
     "title": "À vous de jouer",
     "lines": [
-      "Jouez à deux. L’un lit, l’autre propose une réponse. Puis inversez les rôles.",
-      "Résolvez une énigme ensemble pour accéder à la suite. Une mauvaise réponse à une énigme vous fait passer par une autre énigme. Pour chaque destination, devinez d’abord le continent ou la région, puis le pays. Douze questions de géographie et de vie quotidienne vous permettront ensuite de valider la destination."
+      "Avancez à votre rythme. Si vous bloquez, vous pouvez demander de l’aide à un autre membre de la famille.",
+      "Résolvez chaque énigme pour accéder à la suite. Une mauvaise réponse à une énigme vous fait passer par une autre énigme."
     ],
     "question": null
   },
@@ -203,10 +203,9 @@ const cards = {
   "9": {
     "title": "Une histoire à écrire",
     "lines": [
-      "Quatre histoires pourraient commencer par « On part tous les quatre. »",
-      "Au retour, une seule remplira notre album."
+      "On part à quatre pendant quinze jours. Il manque une information."
     ],
-    "question": "Que reste-t-il à faire pour que l’une d’elles devienne la nôtre ?"
+    "question": "Que vous reste-t-il à choisir ensemble ?"
   },
   "12": {
     "title": "Le bouclier",
@@ -341,7 +340,8 @@ function canOpen(number, frontier) {
 }
 
 const $ = (id) => document.getElementById(id);
-const storageKey = 'cadeau-mystere-geographie-v2-13-questions';
+const storageKey = 'cadeau-mystere-v8';
+const previousStorageKey = 'cadeau-mystere-geographie-v2-13-questions';
 const detourFor = new Map([[2, 3], [4, 5], [6, 7], [9, 10], [12, 13], [14, 13], [15, 16], [17, 16]]);
 const destinations = [
   [12, 'Kenya', 'kenya'],
@@ -416,11 +416,8 @@ const geoQuestions = {
     { topic: 'Océan', prompt: 'Quel océan borde les plages de Diani ?', answer: /^(?:(?:l )?ocean )?indien$/ },
     { topic: 'Population', prompt: 'Combien d’habitants le Kenya compte-t-il, à peu près ?', choices: ['6 millions', '60 millions', '160 millions'], correct: 1 },
     { topic: 'Lac', prompt: 'Quel grand lac le Kenya partage-t-il avec l’Ouganda et la Tanzanie ?', choices: ["Lac Tanganyika", "Lac Turkana", "Lac Victoria"], correct: 2 },
-    { topic: 'Frontière', prompt: 'Quel pays borde le Kenya à l’ouest ?', choices: ["Ouganda", "Somalie", "Éthiopie"], correct: 0 },
-    { topic: 'Latitude', prompt: 'Quelle ligne imaginaire traverse le Kenya et sépare les hémisphères nord et sud ?', answer: /^(?:l )?equateur$/ },
     { topic: 'Ville portuaire', prompt: 'Quelle ville est le principal port du Kenya ?', choices: ['Kisumu', 'Mombasa', 'Nakuru'], correct: 1 },
     { topic: 'Monnaie', prompt: 'Quelle est la monnaie du Kenya ?', choices: ['Le franc kenyan', 'Le shilling kenyan', 'Le rand'], correct: 1 },
-    { topic: 'Change', prompt: 'En décembre 2026, combien de shillings kenyans valait environ 1 € ?', choices: ['14 shillings', '140 shillings', '1 400 shillings'], correct: 1, info: 'La Kenya Revenue Authority indiquait 140,28 shillings pour 1 € pour la semaine du 14 au 20 décembre 2026.' },
     { topic: 'Salaire moyen', prompt: 'En 2025, quel ordre de grandeur donnait le salaire moyen annuel des employés du secteur formel au Kenya ?', choices: ['100 000 shillings', '10 millions de shillings', '1 million de shillings'], correct: 2, info: 'Le bureau national des statistiques du Kenya estimait cette moyenne à environ 988 000 shillings pour l’année 2025.', conversion: { amount: 988_000, rate: 140.28, unit: 'shillings kenyans', period: 'par an' } },
   ],
   14: [
@@ -428,13 +425,10 @@ const geoQuestions = {
     { topic: 'Relief', prompt: 'Quel volcan est le plus haut sommet du Japon ?', answer: /^(?:(?:le )?(?:mont|volcan) )?fuji(?: san| yama)?$|^fujiyama$/ },
     { topic: 'Archipel', prompt: 'Quelle est la plus grande île du Japon ?', choices: ["Honshū", "Hokkaidō", "Kyūshū"], correct: 0 },
     { topic: 'Océan', prompt: 'Quel océan borde l’archipel japonais à l’est ?', answer: /^(?:(?:l )?ocean )?pacifique$/ },
-    { topic: 'Archipel', prompt: 'Laquelle des quatre grandes îles du Japon est la plus au nord ?', choices: ["Shikoku", "Hokkaidō", "Honshū"], correct: 1 },
     { topic: 'Mer', prompt: 'Quelle mer sépare l’archipel japonais de la péninsule coréenne ?', choices: ['Mer de Chine méridionale', 'Mer du Japon', 'Mer d’Okhotsk'], correct: 1 },
     { topic: 'Ancienne capitale', prompt: 'Quelle ville a accueilli la cour impériale du Japon pendant plus de mille ans avant son transfert à Tokyo ?', choices: ["Nara", "Kamakura", "Kyoto"], correct: 2 },
-    { topic: 'Archipel', prompt: 'Quelle est la plus petite des quatre grandes îles du Japon ?', choices: ['Kyūshū', 'Hokkaidō', 'Shikoku'], correct: 2 },
     { topic: 'Population', prompt: 'Combien d’habitants le Japon compte-t-il, à peu près ?', choices: ['12 millions', '60 millions', '120 millions'], correct: 2 },
     { topic: 'Monnaie', prompt: 'Quelle est la monnaie du Japon ?', choices: ['Le yen', 'Le won', 'Le yuan'], correct: 0 },
-    { topic: 'Change', prompt: 'En décembre 2026, combien de yens valait environ 1 € ?', choices: ['17 yens', '1 700 yens', '170 yens'], correct: 2, info: 'Le taux de référence publié par la Banque centrale européenne le 18 décembre 2026 était de 172,87 yens pour 1 €.' },
     { topic: 'Salaire moyen', prompt: 'En 2024, combien gagnaient en moyenne sur un an les salariés du privé ayant travaillé toute l’année au Japon ?', choices: ['Environ 480 000 yens', 'Environ 4,8 millions de yens', 'Environ 48 millions de yens'], correct: 1, info: 'L’administration fiscale japonaise a publié une moyenne annuelle de 4,78 millions de yens pour ces salariés en 2024.', conversion: { amount: 4_780_000, rate: 172.87, unit: 'yens', period: 'par an' } },
   ],
   15: [
@@ -446,15 +440,12 @@ const geoQuestions = {
       info: 'Le Caire est la capitale désignée par la Constitution. Le gouvernement siège dans la Nouvelle Capitale, construite à l’est du Caire.',
     },
     { topic: 'Fleuve', prompt: 'Quel fleuve traverse Le Caire avant de rejoindre la Méditerranée ?', answer: /^(?:(?:le )?fleuve |le )?nil$/ },
-    { topic: 'Frontière', prompt: 'Quel pays partage la frontière terrestre occidentale de l’Égypte ?', choices: ["Soudan", "Israël", "Libye"], correct: 2 },
     { topic: 'Voie maritime', prompt: 'Quel canal relie la Méditerranée à la mer Rouge ?', answer: /^(?:(?:le )?canal (?:de )?)?suez$/ },
-    { topic: 'Mer', prompt: 'Quelle mer borde la côte nord de l’Égypte ?', answer: /^(?:(?:la )?mer |la )?mediterranee$/ },
     { topic: 'Péninsule', prompt: 'Quelle péninsule égyptienne se trouve en Asie ?', choices: ["Sinaï", "Péninsule Arabique", "Anatolie"], correct: 0 },
     { topic: 'Frontière', prompt: 'Quel pays borde l’Égypte au sud ?', choices: ["Libye", "Soudan", "Tchad"], correct: 1 },
     { topic: 'Ville portuaire', prompt: 'Quelle grande ville portuaire égyptienne sur la Méditerranée porte le nom d’Alexandre le Grand ?', choices: ["Port-Saïd", "Suez", "Alexandrie"], correct: 2 },
     { topic: 'Population', prompt: 'Combien d’habitants l’Égypte compte-t-elle, à peu près ?', choices: ['12 millions', '120 millions', '220 millions'], correct: 1 },
     { topic: 'Monnaie', prompt: 'Quelle est la monnaie de l’Égypte ?', choices: ['Le dinar égyptien', 'Le dirham égyptien', 'La livre égyptienne'], correct: 2 },
-    { topic: 'Change', prompt: 'En décembre 2026, combien de livres égyptiennes valait environ 1 € ?', choices: ['58 livres', '6 livres', '580 livres'], correct: 0, info: 'La Banque centrale d’Égypte publiait des taux proches de 58 livres pour 1 € le 17 décembre 2026.' },
     { topic: 'Salaire moyen', prompt: 'D’après les statistiques égyptiennes pour 2024, quel était le salaire mensuel moyen des salariés couverts par l’enquête ?', choices: ['Environ 630 livres', 'Environ 63 000 livres', 'Environ 6 300 livres'], correct: 2, info: 'Le ministère des Finances rapporte une moyenne de 6 336 livres par mois en 2024, d’après les données du CAPMAS.', conversion: { amount: 6_336, rate: 58, unit: 'livres égyptiennes', period: 'par mois' } },
   ],
   17: [
@@ -463,12 +454,9 @@ const geoQuestions = {
     { topic: 'Relief', prompt: 'Quel volcan se trouve près de La Fortuna ?', choices: ["Volcan Irazú", "Volcan Arenal", "Volcan Poás"], correct: 1 },
     { topic: 'Population', prompt: 'Combien d’habitants le Costa Rica compte-t-il, à peu près ?', choices: ['500 000', '50 millions', '5 millions'], correct: 2 },
     { topic: 'Frontière', prompt: 'Quel pays borde le Costa Rica au sud-est ?', choices: ["Panama", "Colombie", "Nicaragua"], correct: 0 },
-    { topic: 'Relief', prompt: 'Quel est le plus haut sommet du Costa Rica ?', choices: ['Cerro Chirripó', 'Volcan Poás', 'Volcan Irazú'], correct: 0 },
     { topic: 'Océan', prompt: 'Quel océan longe la côte ouest du Costa Rica ?', answer: /^(?:(?:l )?ocean )?pacifique$/ },
     { topic: 'Littoral', prompt: 'Sur quelle côte se trouve le parc national de Tortuguero ?', choices: ['La côte pacifique', 'La côte caraïbe'], correct: 1 },
-    { topic: 'Vallée', prompt: 'Dans quelle vallée se trouve San José ?', choices: ['Vallée de l’Estrella', 'Vallée centrale', 'Vallée du Río Grande de Térraba'], correct: 1 },
     { topic: 'Monnaie', prompt: 'Quelle est la monnaie officielle du Costa Rica ?', choices: ['Le peso costaricain', 'Le colón costaricain', 'Le balboa'], correct: 1 },
-    { topic: 'Change', prompt: 'En décembre 2026, combien de colones costaricains valait environ 1 € ?', choices: ['470 colones', '47 colones', '4 700 colones'], correct: 0, info: 'Le cours de clôture du 18 décembre 2026 était proche de 472 colones pour 1 €, selon l’historique EUR/CRC d’Investing.com.' },
     { topic: 'Salaire moyen', prompt: 'Quel ordre de grandeur l’OCDE retient-elle pour le salaire brut annuel moyen au Costa Rica en 2025 ?', choices: ['1 million de colones', '10 millions de colones', '100 millions de colones'], correct: 1, info: 'L’estimation nationale reprise dans Les impôts sur les salaires 2026 de l’OCDE est d’environ 10,34 millions de colones bruts pour l’année 2025.', conversion: { amount: 10_340_000, rate: 472, unit: 'colones costaricains', period: 'par an' } },
   ],
 };
@@ -536,9 +524,19 @@ function fresh() {
   return { number: 1, frontier: 0, solved: [], origin: null, geoStep: null, geoReview: false, geoTyped: false, regionsSolved: [] };
 }
 
+// Offsets in the V7 questionnaire, used to resume a game started before V8.
+const removedV7Steps = {
+  12: [6, 7, 10],
+  14: [4, 7, 10],
+  15: [2, 4, 10],
+  17: [5, 8, 10],
+};
+
 function restore() {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
+    const currentSave = localStorage.getItem(storageKey);
+    const saved = JSON.parse(currentSave ?? localStorage.getItem(previousStorageKey));
+    const fromPreviousVersion = currentSave == null;
     if (Number.isInteger(saved?.frontier) && saved.frontier >= 0 && saved.frontier < route.length
         && Array.isArray(saved.solved) && canOpen(saved.number, saved.frontier)) {
       const origin = detourFor.get(saved.origin) === saved.number ? saved.origin : null;
@@ -546,8 +544,10 @@ function restore() {
       const isOlderGame = !Array.isArray(saved.regionsSolved);
       const regionsSolved = isOlderGame ? [] : saved.regionsSolved.filter((id) => regionRiddles[id]);
       const oldStep = saved.geoStep;
+      const removedSteps = removedV7Steps[saved.number];
+      const previousCount = fromPreviousVersion ? removedSteps?.length ?? 0 : 0;
       let geoStep = questions && Number.isInteger(oldStep) && oldStep >= 0
-        && oldStep < questions.length + Number(isOlderGame) ? oldStep : null;
+        && oldStep < questions.length + previousCount + Number(isOlderGame) ? oldStep : null;
       let geoReview = saved.geoReview === true && geoStep !== null;
       let geoTyped = saved.geoTyped === true && !geoReview && geoStep !== null;
       if (geoStep !== null && isOlderGame) {
@@ -559,6 +559,13 @@ function restore() {
           geoTyped = false;
         }
         if (oldStep > previousStep) geoStep -= 1;
+      }
+      if (geoStep !== null && fromPreviousVersion) {
+        if (removedSteps.includes(geoStep)) {
+          geoReview = false;
+          geoTyped = false;
+        }
+        geoStep -= removedSteps.filter((step) => step < geoStep).length;
       }
       geoTyped = geoTyped && Boolean(questions?.[geoStep]?.choices);
       return { ...saved, origin, geoStep, geoReview, geoTyped, regionsSolved };
@@ -640,27 +647,27 @@ const detourPhotos = {
 const travelPhotos = {
   12: {
     arrival: 'sunset',
-    answers: ['giraffe', 'elephant', 'sunset', 'diani', 'giraffe', 'diani', 'lion', 'sunset', 'diani', 'giraffe', 'elephant', 'lion'],
+    answers: ['giraffe', 'elephant', 'sunset', 'diani', 'giraffe', 'diani', 'diani', 'giraffe', 'lion'],
     finale: ['sunset', 'elephant', 'diani'],
-    freeAnswers: { 0: 'Nairobi', 3: 'Océan Indien', 7: 'Équateur' },
+    freeAnswers: { 0: 'Nairobi', 3: 'Océan Indien' },
   },
   14: {
     arrival: 'kyoto',
-    answers: ['shibuya', 'hakone', 'osaka', 'hakone', 'asakusa', 'osaka', 'kyoto', 'hakone', 'shibuya', 'asakusa', 'osaka', 'shibuya'],
+    answers: ['shibuya', 'hakone', 'osaka', 'hakone', 'osaka', 'kyoto', 'shibuya', 'asakusa', 'shibuya'],
     finale: ['hakone', 'shibuya', 'kyoto'],
     freeAnswers: { 0: 'Tokyo', 1: 'Mont Fuji', 3: 'Océan Pacifique' },
   },
   15: {
     arrival: 'giza',
-    answers: ['giza', 'aswan', 'giza', 'reef', 'cruise', 'reef', 'aswan', 'cruise', 'giza', 'philae', 'reef', 'cruise'],
+    answers: ['giza', 'aswan', 'reef', 'reef', 'aswan', 'cruise', 'giza', 'philae', 'cruise'],
     finale: ['giza', 'aswan', 'reef'],
-    freeAnswers: { 1: 'Le Nil', 3: 'Canal de Suez', 4: 'Méditerranée' },
+    freeAnswers: { 1: 'Le Nil', 2: 'Canal de Suez' },
   },
   17: {
     arrival: 'bridge',
-    answers: ['monte', 'sloth_new', 'arenal', 'bridge', 'monte', 'arenal', 'beach', 'sloth_new', 'cascade', 'bridge', 'monte', 'beach'],
+    answers: ['monte', 'sloth_new', 'arenal', 'bridge', 'monte', 'beach', 'sloth_new', 'bridge', 'beach'],
     finale: ['arenal', 'bridge', 'beach'],
-    freeAnswers: { 0: 'San José', 6: 'Océan Pacifique' },
+    freeAnswers: { 0: 'San José', 5: 'Océan Pacifique' },
   },
 };
 
